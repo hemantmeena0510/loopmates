@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#050a1c">
+  <title>Loopmates</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- MAIN MENU -->
+    <section id="menu" class="screen active">
+      <div class="bg-orb o1"></div>
+      <div class="bg-orb o2"></div>
+      <div class="bg-orb o3"></div>
+      <div class="menu-grid"></div>
+
+      <div class="menu-inner">
+        <div class="logo-mark" aria-hidden="true">
+          <span class="ring r1"></span>
+          <span class="ring r2"></span>
+          <span class="core"></span>
+        </div>
+        <h1 class="title">LOOP<span>MATES</span></h1>
+        <p class="tagline">Your past is your greatest teammate.</p>
+
+        <div class="menu-buttons">
+          <button id="btn-play" class="btn primary">Play</button>
+          <button id="btn-settings-menu" class="btn ghost">Settings</button>
+          <button id="btn-how" class="btn ghost">How to play</button>
+        </div>
+
+        <div id="how" class="how hidden">
+          <p><b>Each loop lasts 15 seconds.</b> When it ends, your movement is recorded and replayed as an echo.</p>
+          <p><b>Echoes</b> collect cores and hold switches exactly as you did. Switches open gates.</p>
+          <p><b>Red hazards</b> end your loop instantly. Echoes are immune, and even a failed run becomes an echo.</p>
+          <p><b>Goal:</b> collect every core in one loop, then reach the exit. Fewer loops earn more stars.</p>
+          <p><b>Move:</b> WASD / Arrow keys, mouse, or touch-drag.</p>
+          <p><b>Keys:</b> P / Esc pause · R restart · Space end loop early · M mute.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEVEL SELECT -->
+    <section id="levels" class="screen">
+      <div class="bg-orb o1"></div>
+      <div class="bg-orb o2"></div>
+      <div class="menu-grid"></div>
+
+      <div class="levels-inner">
+        <h2 class="levels-title">Select Chamber</h2>
+        <p id="levels-progress" class="levels-progress"></p>
+        <div id="level-grid" class="level-grid"></div>
+        <button id="btn-levels-back" class="btn ghost">Back</button>
+      </div>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="game-screen" class="screen">
+      <header id="hud">
+        <div class="hud-block">
+          <span class="label">Loop</span>
+          <span id="hud-loop" class="value">1</span>
+        </div>
+
+        <div class="hud-block">
+          <span class="label">Cores</span>
+          <span id="hud-cores" class="value">0/0</span>
+        </div>
+
+        <div class="hud-timer">
+          <div id="timer-text">15.0</div>
+          <div class="bar"><div id="timer-fill"></div></div>
+        </div>
+
+        <div class="hud-block">
+          <span class="label">Echoes</span>
+          <span id="hud-echoes" class="value">0</span>
+        </div>
+
+        <div class="hud-buttons">
+          <button id="btn-sound" class="icon-btn" title="Toggle sound (M)" aria-pressed="true">Sound: ON</button>
+          <button id="btn-skip" class="icon-btn" title="End loop early (Space)">Skip</button>
+          <button id="btn-restart" class="icon-btn" title="Restart (R)">Restart</button>
+          <button id="btn-pause" class="icon-btn" title="Pause (P)">Pause</button>
+        </div>
+      </header>
+
+      <div id="status-bar">
+        <div class="status-group">
+          <span class="status-label">Level</span>
+          <span id="level-name" class="status-level"></span>
+        </div>
+        <div class="status-group">
+          <span class="status-label">Cores</span>
+          <span id="pips-cores" class="pips"></span>
+          <span id="cores-left" class="status-note"></span>
+        </div>
+        <div class="status-group">
+          <span class="status-label">Switches</span>
+          <span id="pips-switches" class="pips"></span>
+        </div>
+        <div class="status-group">
+          <span class="status-label">Gates</span>
+          <span id="pips-gates" class="pips"></span>
+        </div>
+        <div class="status-group">
+          <span class="status-label">Deaths</span>
+          <span id="deaths-count" class="status-count">0</span>
+        </div>
+      </div>
+
+      <main id="stage">
+        <canvas id="game"></canvas>
+      </main>
+
+      <div id="pause-overlay" class="overlay hidden">
+        <div class="panel">
+          <h2>Paused</h2>
+          <button id="btn-resume" class="btn primary">Resume</button>
+          <button id="btn-restart2" class="btn ghost">Restart</button>
+          <button id="btn-settings-pause" class="btn ghost">Settings</button>
+          <button id="btn-levels" class="btn ghost">Level select</button>
+          <button id="btn-menu" class="btn ghost">Main menu</button>
+        </div>
+      </div>
+
+      <div id="win-overlay" class="overlay hidden">
+        <div class="panel">
+          <h2 id="win-title">Chamber Cleared</h2>
+          <div id="win-stars" class="win-stars"></div>
+          <div id="win-best" class="win-best hidden">New Best!</div>
+          <p id="win-stats" class="panel-text"></p>
+          <button id="btn-next" class="btn primary">Next level</button>
+          <button id="btn-again" class="btn ghost">Replay</button>
+          <button id="btn-levels2" class="btn ghost">Level select</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS OVERLAY -->
+    <div id="settings-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="panel settings-panel">
+        <h2 id="settings-title">Settings</h2>
+
+        <div class="setting-row">
+          <span class="setting-label">Sound</span>
+          <button id="set-sound" class="pill-toggle" type="button" aria-pressed="true">ON</button>
+        </div>
+
+        <div class="setting-row">
+          <label class="setting-label" for="set-volume">Volume <span id="set-volume-val" class="setting-val">35%</span></label>
+          <input id="set-volume" class="setting-range" type="range" min="0" max="100" step="5" value="35">
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-label">In-Game Hints</span>
+          <button id="set-hints" class="pill-toggle" type="button" aria-pressed="true">ON</button>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-label">Reduced Effects</span>
+          <button id="set-motion" class="pill-toggle" type="button" aria-pressed="false">OFF</button>
+        </div>
+
+        <div class="setting-divider"></div>
+
+        <button id="btn-reset-progress" class="btn danger" type="button">Reset Progress</button>
+        <button id="btn-settings-close" class="btn primary" type="button">Done</button>
+      </div>
+    </div>
+
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

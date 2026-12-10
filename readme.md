@@ -4,7 +4,7 @@
 
 A fast-paced **2D neon time-loop arcade puzzle game** built from scratch with **pure HTML5, CSS3, Vanilla JavaScript, Canvas 2D, and Web Audio API** — zero frameworks, zero external assets, \~100 KB total.
 
-[▶ Play on itch.io](https://www.google.com/search?q=https%3A%2F%2Fgamedevhemant.itch.io%2Floopmates)  •  [🌐 Play on GitHub Pages](https://www.google.com/search?q=https%3A%2F%2Fhemantmeena0510.github.io%2Floopmates%2F)  •  **🎮 CrazyGames (In Review)**
+[▶ Play on itch.io][https://gamedevhemant.itch.io/loopmates](https://gamedevhemant.itch.io/loopmates)  •  [🌐 Play on GitHub Pages][https://hemantmeena0510.github.io/loopmates/](https://hemantmeena0510.github.io/loopmates/)  •  **🎮 CrazyGames (In Review)**
 
 ## 🧠 What Is Loopmates?
 

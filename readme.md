@@ -2,7 +2,7 @@
 
 ### *Your past is your greatest teammate.*
 
-A fast-paced **2D neon time-loop arcade puzzle game** built from scratch with **pure HTML5, CSS3, Vanilla JavaScript, Canvas 2D, and Web Audio API** — zero frameworks, zero external assets, \~100 KB total.
+A fast-paced **2D neon time-loop arcade puzzle game** built from scratch with **pure HTML5, CSS3, JavaScript, Canvas 2D, and Web Audio API** — zero frameworks, zero external assets, \~100 KB total.
 
 [▶ Play on itch.io][https://gamedevhemant.itch.io/loopmates](https://gamedevhemant.itch.io/loopmates)  •  [🌐 Play on GitHub Pages][https://hemantmeena0510.github.io/loopmates/](https://hemantmeena0510.github.io/loopmates/)  •  **🎮 CrazyGames (In Review)**
 
